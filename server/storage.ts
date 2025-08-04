@@ -1,0 +1,77 @@
+import { type User, type InsertUser, type QuoteRequest, type InsertQuoteRequest, type NewsletterSubscription, type InsertNewsletterSubscription } from "@shared/schema";
+import { randomUUID } from "crypto";
+
+export interface IStorage {
+  getUser(id: string): Promise<User | undefined>;
+  getUserByUsername(username: string): Promise<User | undefined>;
+  createUser(user: InsertUser): Promise<User>;
+  
+  createQuoteRequest(quoteRequest: InsertQuoteRequest): Promise<QuoteRequest>;
+  getQuoteRequests(): Promise<QuoteRequest[]>;
+  
+  createNewsletterSubscription(subscription: InsertNewsletterSubscription): Promise<NewsletterSubscription>;
+  getNewsletterSubscriptions(): Promise<NewsletterSubscription[]>;
+}
+
+export class MemStorage implements IStorage {
+  private users: Map<string, User>;
+  private quoteRequests: Map<string, QuoteRequest>;
+  private newsletterSubscriptions: Map<string, NewsletterSubscription>;
+
+  constructor() {
+    this.users = new Map();
+    this.quoteRequests = new Map();
+    this.newsletterSubscriptions = new Map();
+  }
+
+  async getUser(id: string): Promise<User | undefined> {
+    return this.users.get(id);
+  }
+
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    return Array.from(this.users.values()).find(
+      (user) => user.username === username,
+    );
+  }
+
+  async createUser(insertUser: InsertUser): Promise<User> {
+    const id = randomUUID();
+    const user: User = { ...insertUser, id };
+    this.users.set(id, user);
+    return user;
+  }
+
+  async createQuoteRequest(insertQuoteRequest: InsertQuoteRequest): Promise<QuoteRequest> {
+    const id = randomUUID();
+    const quoteRequest: QuoteRequest = { 
+      ...insertQuoteRequest, 
+      id,
+      createdAt: new Date()
+    };
+    this.quoteRequests.set(id, quoteRequest);
+    return quoteRequest;
+  }
+
+  async getQuoteRequests(): Promise<QuoteRequest[]> {
+    return Array.from(this.quoteRequests.values()).sort(
+      (a, b) => (b.createdAt?.getTime() || 0) - (a.createdAt?.getTime() || 0)
+    );
+  }
+
+  async createNewsletterSubscription(insertSubscription: InsertNewsletterSubscription): Promise<NewsletterSubscription> {
+    const id = randomUUID();
+    const subscription: NewsletterSubscription = {
+      ...insertSubscription,
+      id,
+      createdAt: new Date()
+    };
+    this.newsletterSubscriptions.set(id, subscription);
+    return subscription;
+  }
+
+  async getNewsletterSubscriptions(): Promise<NewsletterSubscription[]> {
+    return Array.from(this.newsletterSubscriptions.values());
+  }
+}
+
+export const storage = new MemStorage();

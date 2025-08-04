@@ -1,0 +1,32 @@
+Build a fully responsive, professional website that looks and functions exactly like https://www.fivestarpainting.com.
+✅ Key requirements:
+
+Match layout, design, and color scheme exactly
+Include navigation bar with dropdowns, call-to-action buttons, and header contact info
+Use hero image with bold headline and “Request an Estimate” button
+
+Create homepage with sections like:
+
+Services Overview
+Why Choose Us
+Testimonials / Reviews
+Service Areas
+Featured Projects
+Footer with contact info, social links, and newsletter signup
+Replicate hover effects, transitions, and form styling
+Add contact form with required fields
+Include SEO-friendly meta tags and image alt attributes
+Mobile-first, responsive design 
+Technical Requirements:
+•	Use clean HTML, CSS (Tailwind preferred), and vanilla JS or lightweight libraries.
+•	Make the website mobile-responsive, SEO-friendly, and fast-loading.
+•	Include a working PHP email form handler (e.g., contact.php) that sends form data to a set email address and shows a success/fail message.
+•	All form input must be sanitized and the email properly formatted.
+•	Folder structure should be clear: /css, /js, /images, index.html, contact.php, etc.
+Again, the website must be able to be tested locally in Visual Studio Code and later uploaded to Afrihost shared hosting.
+
+📌 Note:
+Use placeholder images and generic content where exact assets or data are not available. Keep all filenames and directory structure organized.
+Use the attached logo in the header, because the name of the company is Yellowhats Commercial Painters. Also ensure the colours match the logo. Also ensure the rest of the content uses the right name.
+create a multi-page website with relevant content for each section. Let me update the plan to include multiple pages with comprehensive, relevant content for a professional painting company
+Note that YellowHats Commercial Painters is South Africa’s first commercial-only painting company. So the content must reflect that. I don’t want anything related to the Residential painting space.
